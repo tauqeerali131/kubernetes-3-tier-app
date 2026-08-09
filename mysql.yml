@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: StatefulSet
+
+metadata:
+  name: test-mysql
+
+spec:
+  serviceName: nginx-headless
+  replicas: 3
+  
+  volumeClaimTemplates:
+  -  metadata:
+      name: test-mysql-pvc
+
+     spec:
+      accessModes:
+      -  ReadWriteOnce
+
+      resources:
+        requests:
+          storage: 1Gi
+
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+      - name: mysql
+        image: mysql
+        envFrom:
+        -  configMapRef:
+             name: test-config
+        -  secretRef:
+             name: test-secret
+        ports:
+        -  containerPort: 3306 
+
+        volumeMounts:
+        -  name: test-mysql-pvc
+           mountPath: /data

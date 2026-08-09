@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kubernetes App</title>
+</head>
+<body>
+
+    <h1>My Kubernetes Frontend</h1>
+
+    <button onclick="getBackend()">Get Backend Response</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function getBackend() {
+            try {
+                const response = await fetch('/api');
+                const text = await response.text();
+
+                document.getElementById('result').innerText = text;
+            } catch (error) {
+                document.getElementById('result').innerText =
+                    'Backend request failed';
+            }
+        }
+    </script>
+
+</body>
+</html>
